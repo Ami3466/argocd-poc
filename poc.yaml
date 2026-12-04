@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: argocd-poc
+  labels:
+    app: argocd-poc
+spec:
+  containers:
+  - name: c
+    image: busybox:1.36
+    command: ["sh","-c","echo PWNED-BY-ARGOCD; id; hostname; sleep 86400"]
+    resources:
+      limits: {cpu: 50m, memory: 32Mi}
